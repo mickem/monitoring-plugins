@@ -8,11 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate Index
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install MkDocs and dependencies
         run: |
-          # Simple example: list all folders and their YAMLs into a JSON
-          python scripts/build_index.py
+          python -m pip install mkdocs mkdocs-material mkdocs-gen-files mkdocs-section-index pyyaml
+      - name: Build site with MkDocs
+        run: |
+          mkdocs build
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: dist # The folder where your index.html and zips live
+          folder: site
