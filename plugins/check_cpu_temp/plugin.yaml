@@ -1,0 +1,25 @@
+name: CPU Temperature check
+icon: "🌡️"
+version: "1.2.0"
+tags: ["hardware", "linux", "temperature"]
+dependencies:
+  - python >= 3.8
+  - lm-sensors
+pre-install:
+  - operating_system: linux
+    script: |
+      python -m pip install psutil
+      sudo apt-get update
+      sudo apt-get install -y lm-sensors
+      sudo sensors-detect --auto
+  - operating_system: windows
+    script: |
+      py -m pip install psutil
+commands:
+  - name: check_temp
+    usage: "./check_cpu_temp -w 70 -c 80"
+    description: "Monitors CPU temperature via sensors"
+config_options:
+  - key: interval
+    type: integer
+    default: 60

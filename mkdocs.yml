@@ -1,0 +1,70 @@
+site_name: NSClient Monitoring Plugins
+repo_url: https://github.com/mickem/monitoring-plugins
+repo_name: Monitoring Plugins
+
+theme:
+  name: material
+  logo: assets/logo.png
+  icon:
+    repo: fontawesome/brands/github-alt
+
+  features:
+    - content.code.copy
+    - navigation.tabs
+    - toc.follow
+    - toc.integrate
+    - navigation.indexes
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+nav:
+  - Home: index.md
+  - Plugins:
+    - Overview: plugins/index.md
+    - "🌡️ CPU Temperature check": plugins/check_cpu_temp.md
+  - Tags: plugins/tags.md
+  - NSClient: https://nsclient.org/
+
+extra:
+  consent:
+    title: Cookie consent
+    description: >- 
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+
+plugins:
+  - search
+  - gen-files:
+      scripts:
+        - scripts/generate_plugin_docs.py
+  - section-index
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - def_list
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
